@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anti-Gravity Spatial Virtual Office
 
-## Getting Started
+A sleek, high-performance spatial virtual office boilerplate built with Next.js App Router.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Frontend Core**: Next.js (App Router), React, TypeScript
+- **Styling**: Tailwind CSS v4 featuring Glassmorphism, tailored neon colors
+- **Animations**: Framer Motion (Spring transitions for avatars)
+- **State Management**: Zustand (Optimized for high-frequency coordinate updates)
+- **Authentication**: NextAuth with Google OAuth Provider
+- **Real-Time Coordinates**: Set up for integration with Ably, Pusher, or Socket.io.
+- **Audio & Video Engine**: Architecture provided to hook into WebRTC / LiveKit, including spatial sound equations and conference room polygon boundaries.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Repository Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/globals.css`: Contains tailored Tailwind styles, the Glassmorphism utility layer, and neon glow attributes.
+- `src/store/useStore.ts`: Global Zustand state management for controlling the player's position rapidly without constant full-DOM re-renders.
+- `src/hooks/useKeyboardMovement.ts`: Provides local WASD and Arrow key handling hooked directly to `useStore` and requestAnimationFrame.
+- `src/components/Map.tsx`: Translates coordinates into an interactive 2D grid utilizing a CSS patterned background to resemble a coordinate map.
+- `src/components/AudioVideoEngine.tsx`: The logic module executing the spatial volume calculations based on Euclidean user distance and handling "Quiet Room" isolation logic.
+- `src/components/RoomArea.tsx`: Defined polygon layers on the map which dictate where a Room logic applies.
+- `src/app/page.tsx`: Glassmorphism onboarding view mimicking NextAuth integration.
+- `src/app/office/page.tsx`: The dynamic virtual workspace wrapper managing real-time coordinates interactions.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Features Implemented
 
-## Learn More
+1. **Authentication & Onboarding**: Form handling, profile creation (display name, job title), mock server sign-on loop.
+2. **Glassmorphism Aesthetic**: Advanced UI layers featuring a radial gradient star-field, custom Jetbrains Mono / Inter fonts, blur filters, and `neon-border-primary` implementations.
+3. **Spatial Movement Engine**: 
+   - Real-time WASD rendering. 
+   - `requestAnimationFrame` loop.
+   - Throttled broadcasting queue explicitly targeting 60ms network dispatches to avoid DDoS'ing the Socket.
+4. **Framer Motion Avatar**: Players glide and interpolate coordinates via natural spring equations rather than abrupt teleporting.
+5. **Spatial Audio Logic**: `AudioVideoEngine.tsx` loops over player proximity to implement:
+   - Proximity Video `< 300px` radius.
+   - Volume calculation based on Euclidean distance decay.
+   - Polygon matching bounds (if both users are in `Room Beta`, range lock is disabled and 'Conference Mode' engages at `100%` mic gain to each other but `0%` to outside explorers).
+6. **Dynamic Routing Links**: Placeholder logic at `src/app/invite/[spaceId]/page.tsx` for validating incoming space join links using JWT payloads.
 
-To learn more about Next.js, take a look at the following resources:
+## ⌨️ Getting Started Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Change directory to the repository layer: `cd anti-gravity`
+2. Install NodeJS environments if haven't done already: `npm install`
+3. Launch proxy server: `npm run dev`
+4. Access `http://localhost:3000` to preview the Glass Onboarding process.
